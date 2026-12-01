@@ -1,0 +1,112 @@
+[
+  {
+    "id": "boat_01",
+    "type": "boat",
+    "name": "Rescue Boat Alpha-1",
+    "capacity": 8,
+    "base_location": "Ward 1 River Dock",
+    "lat": 12.9935,
+    "lng": 77.5750,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "boat_02",
+    "type": "boat",
+    "name": "Rescue Boat Bravo-2",
+    "capacity": 6,
+    "base_location": "Ward 6 Community Jetty",
+    "lat": 12.9718,
+    "lng": 77.5988,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "boat_03",
+    "type": "boat",
+    "name": "Rescue Boat Charlie-3",
+    "capacity": 10,
+    "base_location": "Ward 11 Canal Depot",
+    "lat": 12.9528,
+    "lng": 77.6030,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "boat_04",
+    "type": "boat",
+    "name": "Rescue Boat Delta-4",
+    "capacity": 6,
+    "base_location": "Ward 15 Basin Yard",
+    "lat": 12.9395,
+    "lng": 77.5700,
+    "status": "MAINTENANCE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "tanker_01",
+    "type": "water_tanker",
+    "name": "Water Tanker WT-101",
+    "capacity": 40,
+    "base_location": "Central Depot, Ward 8",
+    "lat": 12.9660,
+    "lng": 77.5930,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "tanker_02",
+    "type": "water_tanker",
+    "name": "Water Tanker WT-102",
+    "capacity": 30,
+    "base_location": "North Filtration Plant, Ward 2",
+    "lat": 12.9880,
+    "lng": 77.5800,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "tanker_03",
+    "type": "water_tanker",
+    "name": "Water Tanker WT-103",
+    "capacity": 25,
+    "base_location": "South Tank Yard, Ward 13",
+    "lat": 12.9465,
+    "lng": 77.5905,
+    "status": "DISPATCHED",
+    "current_assignment_id": "preassigned_seed_01"
+  },
+  {
+    "id": "med_01",
+    "type": "medical_team",
+    "name": "Mobile Medical Unit MMU-1",
+    "capacity": 10,
+    "base_location": "District General Hospital, Ward 7",
+    "lat": 12.9702,
+    "lng": 77.5862,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "med_02",
+    "type": "medical_team",
+    "name": "Mobile Medical Unit MMU-2",
+    "capacity": 8,
+    "base_location": "Shanti Nagar Clinic, Ward 10",
+    "lat": 12.9570,
+    "lng": 77.5880,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  },
+  {
+    "id": "med_03",
+    "type": "medical_team",
+    "name": "Mobile Medical Unit MMU-3",
+    "capacity": 6,
+    "base_location": "Ward 15 Dispensary",
+    "lat": 12.9390,
+    "lng": 77.5680,
+    "status": "AVAILABLE",
+    "current_assignment_id": null
+  }
+]

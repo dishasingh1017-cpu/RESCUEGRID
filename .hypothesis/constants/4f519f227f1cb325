@@ -1,0 +1,4 @@
+# file: /app/applet/backend/models.py
+# hypothesis_version: 6.170.26
+
+[128, 256, 512, 'AVAILABLE', 'NEW', 'P4-LOW', 'PENDING', 'RECOMMENDED', 'UNCLEAR', 'assignments', 'assignments.id', 'audit_log', 'duplicate_candidates', 'incidents', 'incidents.id', 'reports', 'resources', 'resources.id', 'system']

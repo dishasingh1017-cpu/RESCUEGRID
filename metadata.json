@@ -1,0 +1,6 @@
+{
+  "name": "RescueGrid",
+  "description": "AI-powered disaster relief situation reporting and resource coordination assistant for emergency control rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

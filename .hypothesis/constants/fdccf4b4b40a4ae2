@@ -1,0 +1,4 @@
+# file: /app/applet/backend/services/dispatch.py
+# hypothesis_version: 6.170.26
+
+[b'RIFF', 200, 260, 404, 409, ', ', 'AI_BRIEFING_SCRIPT', 'AI_TTS_CALL', 'APPROVED', 'ASSIGNMENT_APPROVED', 'ASSIGNMENT_COMPLETED', 'ASSIGNMENT_REJECTED', 'AVAILABLE', 'Assignment not found', 'COMPLETED', 'CONFIRMED', 'Control Room Desk', 'DISPATCHED', 'DISPATCH_RECOMMENDED', 'PENDING', 'REJECTED', 'RESOLVED', 'UNFULFILLED_NEED', '_AND_DISPATCHED', 'assignment', 'auto_dispatch', 'field_briefing_audio', 'general assistance', 'incident_id', 'match_result', 'mp3', 'none', 'none reported', 'resource_id', 'status', 'suggestion_id', 'system', 'unknown headcount', 'wav']

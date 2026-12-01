@@ -1,0 +1,200 @@
+[
+  {
+    "id": "gaz_w1",
+    "name": "Ward 1 - Riverfront North",
+    "ward": "Ward 1",
+    "type": "ward",
+    "lat": 12.9942,
+    "lng": 77.5741,
+    "aliases": ["ward 1", "w1", "riverfront north", "ward one"]
+  },
+  {
+    "id": "gaz_w2",
+    "name": "Ward 2 - Causeway Crossing",
+    "ward": "Ward 2",
+    "type": "ward",
+    "lat": 12.9895,
+    "lng": 77.5812,
+    "aliases": ["ward 2", "w2", "ward 2 causeway", "causeway", "ward two"]
+  },
+  {
+    "id": "gaz_w3",
+    "name": "Ward 3 - West Market",
+    "ward": "Ward 3",
+    "type": "ward",
+    "lat": 12.9860,
+    "lng": 77.5650,
+    "aliases": ["ward 3", "w3", "ward 3 market", "ward 3 market lane", "west market"]
+  },
+  {
+    "id": "gaz_w4",
+    "name": "Ward 4 - Pump House Colony",
+    "ward": "Ward 4",
+    "type": "ward",
+    "lat": 12.9810,
+    "lng": 77.5890,
+    "aliases": ["ward 4", "w4", "pump house", "ward 4 pump house", "pump house colony"]
+  },
+  {
+    "id": "gaz_w5_school",
+    "name": "Government High School, Ward 5",
+    "ward": "Ward 5",
+    "type": "school",
+    "lat": 12.9765,
+    "lng": 77.5760,
+    "aliases": ["ward 5", "w5", "government high school", "gov high school", "ward 5 school", "gov high school ward 5"]
+  },
+  {
+    "id": "gaz_w6_hall",
+    "name": "Ward 6 Community Hall",
+    "ward": "Ward 6",
+    "type": "shelter",
+    "lat": 12.9722,
+    "lng": 77.5995,
+    "aliases": ["ward 6", "w6", "ward 6 community hall", "community hall"]
+  },
+  {
+    "id": "gaz_w7_shelter",
+    "name": "Ward 7 Relief Shelter",
+    "ward": "Ward 7",
+    "type": "shelter",
+    "lat": 12.9688,
+    "lng": 77.5835,
+    "aliases": ["ward 7", "w7", "ward 7 shelter", "ward 7 relief shelter"]
+  },
+  {
+    "id": "gaz_w8_road",
+    "name": "Ward 8 Main Market Road",
+    "ward": "Ward 8",
+    "type": "ward",
+    "lat": 12.9654,
+    "lng": 77.5948,
+    "aliases": ["ward 8", "w8", "main market road", "ward 8 main market"]
+  },
+  {
+    "id": "gaz_w9",
+    "name": "Ward 9 - Lowland Basti",
+    "ward": "Ward 9",
+    "type": "ward",
+    "lat": 12.9612,
+    "lng": 77.5715,
+    "aliases": ["ward 9", "w9", "lowland basti", "ward nine"]
+  },
+  {
+    "id": "gaz_w10_clinic",
+    "name": "Shanti Nagar Clinic, Ward 10",
+    "ward": "Ward 10",
+    "type": "hospital",
+    "lat": 12.9570,
+    "lng": 77.5880,
+    "aliases": ["ward 10", "w10", "shanti nagar clinic", "shanti nagar"]
+  },
+  {
+    "id": "gaz_w11",
+    "name": "Ward 11 - Canal Bank",
+    "ward": "Ward 11",
+    "type": "ward",
+    "lat": 12.9535,
+    "lng": 77.6042,
+    "aliases": ["ward 11", "w11", "canal bank"]
+  },
+  {
+    "id": "gaz_w12_bakery",
+    "name": "Lotus Bakery, Ward 12",
+    "ward": "Ward 12",
+    "type": "landmark",
+    "lat": 12.9498,
+    "lng": 77.5788,
+    "aliases": ["ward 12", "w12", "wrad 12", "ward twelve", "ward twelv", "lotus bakery", "lotus bakery lane"]
+  },
+  {
+    "id": "gaz_w13",
+    "name": "Ward 13 - Station Para",
+    "ward": "Ward 13",
+    "type": "ward",
+    "lat": 12.9460,
+    "lng": 77.5910,
+    "aliases": ["ward 13", "w13", "station para", "railway colony"]
+  },
+  {
+    "id": "gaz_w14",
+    "name": "Ward 14 - East Market",
+    "ward": "Ward 14",
+    "type": "ward",
+    "lat": 12.9425,
+    "lng": 77.6120,
+    "aliases": ["ward 14", "w14", "ward 14 market", "ward 14 market lane", "east market"]
+  },
+  {
+    "id": "gaz_w15_disp",
+    "name": "Ward 15 Dispensary",
+    "ward": "Ward 15",
+    "type": "hospital",
+    "lat": 12.9390,
+    "lng": 77.5680,
+    "aliases": ["ward 15", "w15", "ward 15 dispensary"]
+  },
+  {
+    "id": "gaz_w16_college",
+    "name": "Kaveri Polytechnic Shelter, Ward 16",
+    "ward": "Ward 16",
+    "type": "school",
+    "lat": 12.9345,
+    "lng": 77.5855,
+    "aliases": ["ward 16", "w16", "kaveri polytechnic", "polytechnic shelter"]
+  },
+  {
+    "id": "gaz_lm_bus",
+    "name": "Central Bus Terminus, Ward 8",
+    "ward": "Ward 8",
+    "type": "landmark",
+    "lat": 12.9668,
+    "lng": 77.5920,
+    "aliases": ["central bus terminus", "bus stand", "bus terminus"]
+  },
+  {
+    "id": "gaz_lm_stadium",
+    "name": "District Stadium Camp, Ward 6",
+    "ward": "Ward 6",
+    "type": "shelter",
+    "lat": 12.9740,
+    "lng": 77.6030,
+    "aliases": ["district stadium", "stadium camp", "stadium"]
+  },
+  {
+    "id": "gaz_lm_primary",
+    "name": "St. Mary Primary School, Ward 11",
+    "ward": "Ward 11",
+    "type": "school",
+    "lat": 12.9550,
+    "lng": 77.6010,
+    "aliases": ["st mary school", "st. mary primary school", "mary school"]
+  },
+  {
+    "id": "gaz_lm_substation",
+    "name": "South Grid Substation, Ward 13",
+    "ward": "Ward 13",
+    "type": "landmark",
+    "lat": 12.9478,
+    "lng": 77.5945,
+    "aliases": ["south grid substation", "power substation"]
+  },
+  {
+    "id": "gaz_lm_dairy",
+    "name": "Kaveri Milk Dairy, Ward 1",
+    "ward": "Ward 1",
+    "type": "landmark",
+    "lat": 12.9918,
+    "lng": 77.5772,
+    "aliases": ["milk dairy", "kaveri milk dairy", "kaveri dairy"]
+  },
+  {
+    "id": "gaz_lm_hospital",
+    "name": "District General Hospital, Ward 7",
+    "ward": "Ward 7",
+    "type": "hospital",
+    "lat": 12.9702,
+    "lng": 77.5862,
+    "aliases": ["district general hospital", "district hospital", "general hospital"]
+  }
+]

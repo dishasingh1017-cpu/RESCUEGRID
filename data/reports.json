@@ -1,0 +1,402 @@
+[
+  {
+    "id": "rep_001",
+    "received_at": "2026-11-30T06:04:00Z",
+    "channel": "text",
+    "raw_text": "SOS! Family of 5 including 2 small kids stuck on rooftop in Ward 12 near Lotus Bakery. Water is rising fast above ground floor, no power.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Ramesh Nair",
+    "source_contact": "+91-98450-11201"
+  },
+  {
+    "id": "rep_002",
+    "received_at": "2026-11-30T06:08:00Z",
+    "channel": "text",
+    "raw_text": "Elderly couple (2 people, ages 78 and 81) trapped inside ground floor house in Ward 4 near Pump House, water chest high and rising.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Kavita Menon",
+    "source_contact": "+91-98450-11202"
+  },
+  {
+    "id": "rep_003",
+    "received_at": "2026-11-30T06:11:00Z",
+    "channel": "text",
+    "raw_text": "Ward 1 Riverfront North: 14 residents moved to community hall roof, need food packets and dry blankets, water ankle deep outside.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Suresh Gowda",
+    "source_contact": "+91-98450-11203"
+  },
+  {
+    "id": "rep_004",
+    "received_at": "2026-11-30T06:14:00Z",
+    "channel": "image",
+    "raw_text": "Main Market Road in Ward 8 completely submerged, waist deep water blocking ambulance access.",
+    "media_path": "data/media/flooded_road_ward8.png",
+    "transcript": null,
+    "source_name": "Traffic Volunteer Ravi",
+    "source_contact": "+91-98450-11204"
+  },
+  {
+    "id": "rep_005",
+    "received_at": "2026-11-30T06:18:00Z",
+    "channel": "text",
+    "raw_text": "Medical emergency at Ward 7 Relief Shelter! Diabetic patient needs insulin immediately, stock finished, also 1 pregnant woman in labour.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Nurse Anjali",
+    "source_contact": "+91-98450-11205"
+  },
+  {
+    "id": "rep_006",
+    "received_at": "2026-11-30T06:22:00Z",
+    "channel": "text",
+    "raw_text": "Please send boat to Wrad 12 behind Lotus Bakery! Five people trapped on roof terrace, water rising up to second step.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Deepak Shetty",
+    "source_contact": "+91-98450-11206"
+  },
+  {
+    "id": "rep_007",
+    "received_at": "2026-11-30T06:26:00Z",
+    "channel": "text",
+    "raw_text": "Water entering my house fast, 4 people including a baby on the bed. Send help!",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Anonymous Caller",
+    "source_contact": "+91-98450-11207"
+  },
+  {
+    "id": "rep_008",
+    "received_at": "2026-11-30T06:30:00Z",
+    "channel": "voice",
+    "raw_text": "",
+    "media_path": "data/media/voice_ward5_school.wav",
+    "transcript": "Hello control room, this is Headmaster Rao at Government High School Ward 5. We have 20 people sheltering in the upper classrooms and zero drinking water for over 14 hours. Please send a water tanker urgently.",
+    "source_name": "Headmaster Rao",
+    "source_contact": "+91-98450-11208"
+  },
+  {
+    "id": "rep_009",
+    "received_at": "2026-11-30T06:33:00Z",
+    "channel": "text",
+    "raw_text": "Knee-deep water in Ward 3 Market Lane, 12 residents need drinking water and food packets urgently.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Imran Khan",
+    "source_contact": "+91-98450-11209"
+  },
+  {
+    "id": "rep_010",
+    "received_at": "2026-11-30T06:36:00Z",
+    "channel": "text",
+    "raw_text": "1 man injured with severe head bleeding after wall collapse in Ward 10 near Shanti Nagar Clinic. Needs medical team immediately.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Dr. Priya",
+    "source_contact": "+91-98450-11210"
+  },
+  {
+    "id": "rep_011",
+    "received_at": "2026-11-30T06:40:00Z",
+    "channel": "text",
+    "raw_text": "Ward 4 Pump House lane: two old citizens trapped inside house with chest-deep water, need boat rescue immediately.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Mahesh Babu",
+    "source_contact": "+91-98450-11211"
+  },
+  {
+    "id": "rep_012",
+    "received_at": "2026-11-30T06:44:00Z",
+    "channel": "text",
+    "raw_text": "Stranded near the old bridge, water is up to waist level, 6 people waiting for rescue.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Farhan Ali",
+    "source_contact": "+91-98450-11212"
+  },
+  {
+    "id": "rep_013",
+    "received_at": "2026-11-30T06:45:00Z",
+    "channel": "text",
+    "raw_text": "Knee-deep water in Ward 14 Market Lane, 12 residents need drinking water and food packets urgently.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Lakshmi Devi",
+    "source_contact": "+91-98450-11213"
+  },
+  {
+    "id": "rep_014",
+    "received_at": "2026-11-30T06:48:00Z",
+    "channel": "text",
+    "raw_text": "Ward 12 Lotus Bakery lane - 5 members on roof since morning, elderly grandmother and kids crying for rescue. Urgent boat needed.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Meera Iyer",
+    "source_contact": "+91-98450-11214"
+  },
+  {
+    "id": "rep_015",
+    "received_at": "2026-11-30T06:51:00Z",
+    "channel": "text",
+    "raw_text": "Kaveri Polytechnic Shelter in Ward 16 has 35 evacuees, running out of food and drinking water since 16 hours.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Warden Joseph",
+    "source_contact": "+91-98450-11215"
+  },
+  {
+    "id": "rep_016",
+    "received_at": "2026-11-30T06:55:00Z",
+    "channel": "text",
+    "raw_text": "White hatchback swept away by strong current near Ward 2 Causeway! 2 passengers clinging to tree branches, drowning risk!",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Constable Vikram",
+    "source_contact": "+91-98450-11216"
+  },
+  {
+    "id": "rep_017",
+    "received_at": "2026-11-30T06:59:00Z",
+    "channel": "text",
+    "raw_text": "Ward 13 Station Para mein kal raat se light nahi hai, 15 logon ko peene ka pani aur khana chahiye.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Raju Sharma",
+    "source_contact": "+91-98450-11217"
+  },
+  {
+    "id": "rep_018",
+    "received_at": "2026-11-30T07:03:00Z",
+    "channel": "text",
+    "raw_text": "Behind the temple our lane is flooded, 8 people have no drinking water since yesterday night.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Geeta Verma",
+    "source_contact": "+91-98450-11218"
+  },
+  {
+    "id": "rep_019",
+    "received_at": "2026-11-30T07:07:00Z",
+    "channel": "text",
+    "raw_text": "Urgent medical help at Ward 7 Relief Shelter: 2 patients (insulin-dependent diabetic and pregnant lady) in critical condition.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Volunteer Nisha",
+    "source_contact": "+91-98450-11219"
+  },
+  {
+    "id": "rep_020",
+    "received_at": "2026-11-30T07:10:00Z",
+    "channel": "text",
+    "raw_text": "St. Mary Primary School in Ward 11: 28 people evacuated here, need shelter tarpaulins and drinking water.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Sister Clara",
+    "source_contact": "+91-98450-11220"
+  },
+  {
+    "id": "rep_021",
+    "received_at": "2026-11-30T07:14:00Z",
+    "channel": "image",
+    "raw_text": "",
+    "media_path": "data/media/rooftop_wave_unlocated.png",
+    "transcript": null,
+    "source_name": "Unknown WhatsApp Forward",
+    "source_contact": "+91-98450-11221"
+  },
+  {
+    "id": "rep_022",
+    "received_at": "2026-11-30T07:18:00Z",
+    "channel": "text",
+    "raw_text": "Gov High School Ward 5 still waiting for water tanker — 20 stranded residents have had no drinking water for 15 hours.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Teacher Sunita",
+    "source_contact": "+91-98450-11222"
+  },
+  {
+    "id": "rep_023",
+    "received_at": "2026-11-30T07:21:00Z",
+    "channel": "text",
+    "raw_text": "Central Bus Terminus Ward 8: around 18 commuters stranded in upper waiting hall, need evacuation and food.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Station Master Patel",
+    "source_contact": "+91-98450-11223"
+  },
+  {
+    "id": "rep_024",
+    "received_at": "2026-11-30T07:25:00Z",
+    "channel": "text",
+    "raw_text": "District Stadium Camp in Ward 6 needs ORS packets and doctor checkup for children with fever, 22 people staying.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Camp Coordinator Roy",
+    "source_contact": "+91-98450-11224"
+  },
+  {
+    "id": "rep_025",
+    "received_at": "2026-11-30T07:28:00Z",
+    "channel": "text",
+    "raw_text": "Ward 9 mein pani kamar tak aa gaya hai, 3 buzurg ghar mein phase hain aur bijli ka tar gira hai, madad bhejo jaldi!",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Sanjay Yadav",
+    "source_contact": "+91-98450-11225"
+  },
+  {
+    "id": "rep_026",
+    "received_at": "2026-11-30T07:32:00Z",
+    "channel": "text",
+    "raw_text": "Kaveri Milk Dairy road in Ward 1 has fallen trees blocking vehicles, several workers waiting for evacuation, no power.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Supervisor Mohan",
+    "source_contact": "+91-98450-11226"
+  },
+  {
+    "id": "rep_027",
+    "received_at": "2026-11-30T07:36:00Z",
+    "channel": "voice",
+    "raw_text": "",
+    "media_path": "data/media/voice_unknown_loc.wav",
+    "transcript": "Please help us, we are stuck at my uncle's shop near the petrol bunk, water is rising and two kids are shivering.",
+    "source_name": "Preeti Kulkarni",
+    "source_contact": "+91-98450-11227"
+  },
+  {
+    "id": "rep_028",
+    "received_at": "2026-11-30T07:40:00Z",
+    "channel": "text",
+    "raw_text": "Two people holding onto tree at Ward 2 Causeway after car washed away in floodwaters, urgent boat needed!",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Local Fisherman Basu",
+    "source_contact": "+91-98450-11228"
+  },
+  {
+    "id": "rep_029",
+    "received_at": "2026-11-30T07:44:00Z",
+    "channel": "text",
+    "raw_text": "South Grid Substation in Ward 13 flooded knee deep, staff requesting evacuation and sandbags, no power in sector.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Junior Engineer Das",
+    "source_contact": "+91-98450-11229"
+  },
+  {
+    "id": "rep_030",
+    "received_at": "2026-11-30T07:49:00Z",
+    "channel": "text",
+    "raw_text": "Ward 11 Canal Bank houses flooded, 9 residents including disabled elder moved to terrace, need shelter and food.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Arjun Das",
+    "source_contact": "+91-98450-11230"
+  },
+  {
+    "id": "rep_031",
+    "received_at": "2026-11-30T07:54:00Z",
+    "channel": "image",
+    "raw_text": "Sparking electric pole in knee deep water near Ward 6 Community Hall, electrocution risk for families walking past!",
+    "media_path": "data/media/submerged_transformer_ward6.png",
+    "transcript": null,
+    "source_name": "Citizen Reporter Kabir",
+    "source_contact": "+91-98450-11231"
+  },
+  {
+    "id": "rep_032",
+    "received_at": "2026-11-30T08:00:00Z",
+    "channel": "text",
+    "raw_text": "Ward 12 mein Lotus Bakery ke paas bahut log bina khane ke baithe hain, bachon ke liye doodh aur pani bhejo.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Shabana Begum",
+    "source_contact": "+91-98450-11232"
+  },
+  {
+    "id": "rep_033",
+    "received_at": "2026-11-30T08:05:00Z",
+    "channel": "text",
+    "raw_text": "No food and drinking water for 10 people at the corner grocery store, baby crying.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Vinod Kumar",
+    "source_contact": "+91-98450-11233"
+  },
+  {
+    "id": "rep_034",
+    "received_at": "2026-11-30T08:10:00Z",
+    "channel": "text",
+    "raw_text": "District General Hospital Ward 7 backup generator low on diesel, 40 patients inside, drinking water needed for ward 7.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Hospital Admin Sen",
+    "source_contact": "+91-98450-11234"
+  },
+  {
+    "id": "rep_035",
+    "received_at": "2026-11-30T08:15:00Z",
+    "channel": "text",
+    "raw_text": "Dialysis patient (1 person) stranded at Ward 15 Dispensary, needs urgent medical evacuation before road cuts off.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Dr. Karthik",
+    "source_contact": "+91-98450-11235"
+  },
+  {
+    "id": "rep_036",
+    "received_at": "2026-11-30T08:22:00Z",
+    "channel": "voice",
+    "raw_text": "",
+    "media_path": "data/media/voice_ward4_water.wav",
+    "transcript": "Control room, Ward 4 Pump House Colony residents here, many houses have contaminated tap water, around 16 people need clean drinking water.",
+    "source_name": "Lata Kulkarni",
+    "source_contact": "+91-98450-11236"
+  },
+  {
+    "id": "rep_037",
+    "received_at": "2026-11-30T08:30:00Z",
+    "channel": "text",
+    "raw_text": "Ward 3 West Market school veranda holding 7 families, need dry rations and shelter mats.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Prakash Joshi",
+    "source_contact": "+91-98450-11237"
+  },
+  {
+    "id": "rep_038",
+    "received_at": "2026-11-30T08:38:00Z",
+    "channel": "text",
+    "raw_text": "Electric wires fell in water outside my house, nobody can step out, please cut power and help.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Harish Mehta",
+    "source_contact": "+91-98450-11238"
+  },
+  {
+    "id": "rep_039",
+    "received_at": "2026-11-30T08:46:00Z",
+    "channel": "text",
+    "raw_text": "Ward 10 Shanti Nagar mein 6 logon ke paas khana aur saf pani nahi hai, kal shaam se supply band hai.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Asha Rani",
+    "source_contact": "+91-98450-11239"
+  },
+  {
+    "id": "rep_040",
+    "received_at": "2026-11-30T08:55:00Z",
+    "channel": "text",
+    "raw_text": "Ward 16 Kaveri Polytechnic road ankle-deep water receding slowly, volunteers requesting 30 food packets for evening shift.",
+    "media_path": null,
+    "transcript": null,
+    "source_name": "Volunteer Tarun",
+    "source_contact": "+91-98450-11240"
+  }
+]

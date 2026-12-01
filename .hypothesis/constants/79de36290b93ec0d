@@ -1,0 +1,4 @@
+# file: /app/applet/backend/services/seeder.py
+# hypothesis_version: 6.170.27
+
+[12.946, 14.0, 77.591, 2026, '+00:00', 'APPROVED', 'APPROXIMATE', 'DEMO_RESET', 'DISPATCHED', 'NEW', 'Ward 13', 'Z', 'base_location', 'capacity', 'channel', 'drinking_water', 'field', 'id', 'inc_seed_tanker_03', 'incidents_created', 'last_incident_id', 'lat', 'lng', 'media_path', 'name', 'preassigned_seed_01', 'quote', 'raw_text', 'received_at', 'reports.json', 'reports_ingested', 'resources.json', 'resources_seeded', 'seed', 'source', 'source_contact', 'source_name', 'status', 'system', 'tanker_03', 'total_demo_reports', 'transcript', 'type', 'utf-8']

@@ -1,0 +1,78 @@
+{
+  "description": "Ground-truth labels for evaluating normalization accuracy, duplicate precision/recall, and priority tiers across the 40 synthetic reports.",
+  "reports": {
+    "rep_001": { "ward": "Ward 12", "affected_count": 5, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_002": { "ward": "Ward 4", "affected_count": 2, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_003": { "ward": "Ward 1", "affected_count": 14, "needs": ["food", "shelter"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_004": { "ward": "Ward 8", "affected_count": null, "needs": ["evacuation"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_005": { "ward": "Ward 7", "affected_count": 2, "needs": ["medical"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_006": { "ward": "Ward 12", "affected_count": 5, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_007": { "ward": null, "affected_count": 4, "needs": ["rescue"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": true },
+    "rep_008": { "ward": "Ward 5", "affected_count": 20, "needs": ["drinking_water", "shelter"], "life_threat": false, "priority_tier": "P2-HIGH", "location_unclear": false },
+    "rep_009": { "ward": "Ward 3", "affected_count": 12, "needs": ["drinking_water", "food"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_010": { "ward": "Ward 10", "affected_count": 1, "needs": ["medical"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_011": { "ward": "Ward 4", "affected_count": 2, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_012": { "ward": null, "affected_count": 6, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": true },
+    "rep_013": { "ward": "Ward 14", "affected_count": 12, "needs": ["drinking_water", "food"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_014": { "ward": "Ward 12", "affected_count": 5, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_015": { "ward": "Ward 16", "affected_count": 35, "needs": ["drinking_water", "food", "shelter"], "life_threat": false, "priority_tier": "P2-HIGH", "location_unclear": false },
+    "rep_016": { "ward": "Ward 2", "affected_count": 2, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_017": { "ward": "Ward 13", "affected_count": 15, "needs": ["drinking_water", "food"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_018": { "ward": null, "affected_count": 8, "needs": ["drinking_water"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": true },
+    "rep_019": { "ward": "Ward 7", "affected_count": 2, "needs": ["medical"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_020": { "ward": "Ward 11", "affected_count": 28, "needs": ["drinking_water", "shelter"], "life_threat": false, "priority_tier": "P2-HIGH", "location_unclear": false },
+    "rep_021": { "ward": null, "affected_count": null, "needs": ["rescue"], "life_threat": false, "priority_tier": "P4-LOW", "location_unclear": true },
+    "rep_022": { "ward": "Ward 5", "affected_count": 20, "needs": ["drinking_water"], "life_threat": false, "priority_tier": "P2-HIGH", "location_unclear": false },
+    "rep_023": { "ward": "Ward 8", "affected_count": 18, "needs": ["evacuation", "food"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_024": { "ward": "Ward 6", "affected_count": 22, "needs": ["medical"], "life_threat": false, "priority_tier": "P2-HIGH", "location_unclear": false },
+    "rep_025": { "ward": "Ward 9", "affected_count": 3, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_026": { "ward": "Ward 1", "affected_count": null, "needs": ["evacuation"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_027": { "ward": null, "affected_count": 2, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": true },
+    "rep_028": { "ward": "Ward 2", "affected_count": 2, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_029": { "ward": "Ward 13", "affected_count": null, "needs": ["evacuation"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_030": { "ward": "Ward 11", "affected_count": 9, "needs": ["food", "shelter"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_031": { "ward": "Ward 6", "affected_count": null, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_032": { "ward": "Ward 12", "affected_count": null, "needs": ["drinking_water", "food"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_033": { "ward": null, "affected_count": 10, "needs": ["drinking_water", "food"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": true },
+    "rep_034": { "ward": "Ward 7", "affected_count": 40, "needs": ["drinking_water", "medical"], "life_threat": false, "priority_tier": "P2-HIGH", "location_unclear": false },
+    "rep_035": { "ward": "Ward 15", "affected_count": 1, "needs": ["medical", "evacuation"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": false },
+    "rep_036": { "ward": "Ward 4", "affected_count": 16, "needs": ["drinking_water"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_037": { "ward": "Ward 3", "affected_count": null, "needs": ["food", "shelter"], "life_threat": false, "priority_tier": "P4-LOW", "location_unclear": false },
+    "rep_038": { "ward": null, "affected_count": null, "needs": ["rescue"], "life_threat": true, "priority_tier": "P1-CRITICAL", "location_unclear": true },
+    "rep_039": { "ward": "Ward 10", "affected_count": 6, "needs": ["drinking_water", "food"], "life_threat": false, "priority_tier": "P3-MEDIUM", "location_unclear": false },
+    "rep_040": { "ward": "Ward 16", "affected_count": null, "needs": ["food"], "life_threat": false, "priority_tier": "P4-LOW", "location_unclear": false }
+  },
+  "duplicate_groups": [
+    {
+      "group_id": "dup_ward12_rooftop",
+      "report_ids": ["rep_001", "rep_006", "rep_014"],
+      "description": "Family of 5 stranded on rooftop in Ward 12 near Lotus Bakery"
+    },
+    {
+      "group_id": "dup_ward4_elderly",
+      "report_ids": ["rep_002", "rep_011"],
+      "description": "Elderly couple trapped in Ward 4 near Pump House"
+    },
+    {
+      "group_id": "dup_ward5_school_water",
+      "report_ids": ["rep_008", "rep_022"],
+      "description": "20 people needing drinking water at Government High School Ward 5"
+    },
+    {
+      "group_id": "dup_ward7_medical",
+      "report_ids": ["rep_005", "rep_019"],
+      "description": "Diabetic insulin + pregnant woman at Ward 7 Relief Shelter"
+    },
+    {
+      "group_id": "dup_ward2_causeway",
+      "report_ids": ["rep_016", "rep_028"],
+      "description": "2 people clinging to tree after car swept away at Ward 2 Causeway"
+    }
+  ],
+  "false_positive_traps": [
+    {
+      "pair": ["rep_009", "rep_013"],
+      "reason": "Identical wording about 12 residents needing water/food in Market Lane, but Ward 3 vs Ward 14 (>5 km apart)."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Deterministic Priority Engine Scoring Rules (NO LLM involvement)
+# Every rule adds points transparently and records its contribution in priority_breakdown.
+
+weights:
+  life_threat: 100
+  rooftop_or_trapped: 40
+  rising_water: 20
+  vulnerable_group_each: 10
+  vulnerable_group_cap: 30
+  affected_count_bands:
+    - min: 1
+      max: 4
+      points: 5
+    - min: 5
+      max: 19
+      points: 10
+    - min: 20
+      max: 999999
+      points: 20
+  affected_count_unknown_neutral: 5
+  medical_need: 25
+  drinking_water_no_supply_12h: 15
+  waiting_time_per_10min: 1
+  waiting_time_cap: 30
+  corroboration_per_extra_source: 5
+  corroboration_cap: 15
+
+tiers:
+  # P1-CRITICAL is always triggered if life_threat == true regardless of numeric score.
+  p1_threshold: 100
+  p2_threshold: 45
+  p3_threshold: 20
+
+life_threat_hazards:
+  - rooftop
+  - trapped
+  - drowning
+  - swept_away
+  - electrocution_risk
+  - structural_collapse
+  - medical_emergency

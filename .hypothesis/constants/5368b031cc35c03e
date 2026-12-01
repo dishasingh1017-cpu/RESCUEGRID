@@ -1,0 +1,4 @@
+# file: /app/applet/backend/nexus_client.py
+# hypothesis_version: 6.170.26
+
+[180, 300, 400, 500, 700, 800, 1000, 1600, 3000, 16000, '<', 'Authorization', 'Content-Type', 'Ready.', 'Reply OK', 'Reply with OK', 'all_available', 'alloy', 'application/json', 'ascii', 'audio/wav', 'available', 'capability', 'choices', 'configured', 'content', 'data', 'dispatch', 'duplicate', 'embedding', 'embeddings', 'file', 'h', 'image/png', 'image_url', 'index', 'input', 'json_object', 'latency_ms', 'max_tokens', 'message', 'messages', 'model', 'models', 'mp3', 'normalize', 'probe', 'probe.wav', 'reason', 'response_format', 'role', 'status', 'stt', 'summary', 'system', 'temperature', 'text', 'tts', 'type', 'unavailable', 'unconfigured', 'url', 'user', 'vision', 'voice', 'wb']

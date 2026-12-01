@@ -1,0 +1,4 @@
+# file: /app/applet/backend/config.py
+# hypothesis_version: 6.170.27
+
+['.env', '/', '10.0', '30.0', 'GEMINI_API_KEY', 'NEXUS_API_KEY', 'NEXUS_BASE_URL', 'NEXUS_MODEL_DISPATCH', 'NEXUS_MODEL_STT', 'NEXUS_MODEL_SUMMARY', 'NEXUS_MODEL_TTS', 'NEXUS_MODEL_VISION', 'RESCUEGRID_DATA_DIR', 'RESCUEGRID_DB_PATH', 'RESCUEGRID_MEDIA_DIR', 'claude-haiku-5-5', 'data', 'data/media', 'data/rescuegrid.db', 'dispatch', 'duplicate', 'embeddings', 'gemini-4-hydrogen', 'gemini-embedding-2', 'gemma-4-e2b', 'gpt-6-luna', 'normalize', 'nova-micro', 'polly-standard', 'priority_rules.yaml', 'r', 'stt', 'summary', 'tts', 'utf-8', 'vision', 'whisper-1']
