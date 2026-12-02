@@ -62,7 +62,7 @@ class Incident(Base):
     no_water_hours = Column(Float, nullable=True)
     first_reported_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
     last_updated_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)
-    status = Column(String(32), nullable=False, default="NEW")  # NEW | CONFIRMED | DISPATCH_RECOMMENDED | DISPATCHED | RESOLVED
+    status = Column(String(32), nullable=False, default="NEW", index=True)  # NEW | CONFIRMED | DISPATCH_RECOMMENDED | DISPATCHED | RESOLVED
     priority_score = Column(Integer, nullable=False, default=0)
     priority_tier = Column(String(24), nullable=False, default="P4-LOW")
     priority_breakdown = Column(JSON, nullable=False, default=dict)
@@ -81,7 +81,7 @@ class DuplicateCandidate(Base):
     semantic_score = Column(Float, nullable=True)
     reasons = Column(JSON, nullable=False, default=list)
     llm_reasoning = Column(Text, nullable=True)
-    status = Column(String(32), nullable=False, default="PENDING")  # PENDING | CONFIRMED_DUPLICATE | REJECTED
+    status = Column(String(32), nullable=False, default="PENDING", index=True)  # PENDING | CONFIRMED_DUPLICATE | REJECTED
     decided_by = Column(String(128), nullable=True)
     decided_at = Column(DateTime(timezone=True), nullable=True)
 
@@ -104,11 +104,11 @@ class Assignment(Base):
     __tablename__ = "assignments"
 
     id = Column(String(64), primary_key=True)
-    incident_id = Column(String(64), ForeignKey("incidents.id"), nullable=False)
-    resource_id = Column(String(64), ForeignKey("resources.id"), nullable=False)
+    incident_id = Column(String(64), ForeignKey("incidents.id"), nullable=False, index=True)
+    resource_id = Column(String(64), ForeignKey("resources.id"), nullable=False, index=True)
     # DB-level invariant: non-NULL only while open (RECOMMENDED or APPROVED), enforcing at most 1 open assignment per resource.
     active_resource_lock = Column(String(64), nullable=True, unique=True)
-    status = Column(String(24), nullable=False, default="RECOMMENDED")  # RECOMMENDED | APPROVED | REJECTED | COMPLETED
+    status = Column(String(24), nullable=False, default="RECOMMENDED", index=True)  # RECOMMENDED | APPROVED | REJECTED | COMPLETED
     rationale = Column(Text, nullable=False, default="")
     evidence = Column(JSON, nullable=False, default=list)
     assumptions = Column(JSON, nullable=False, default=list)
@@ -128,7 +128,7 @@ class ReassignmentSuggestion(Base):
     release_assignment_id = Column(String(64), ForeignKey("assignments.id"), nullable=False)
     resource_id = Column(String(64), ForeignKey("resources.id"), nullable=False)
     trade_off_summary = Column(Text, nullable=False)
-    status = Column(String(24), nullable=False, default="PENDING")  # PENDING | APPROVED | REJECTED
+    status = Column(String(24), nullable=False, default="PENDING", index=True)  # PENDING | APPROVED | REJECTED
     decided_by = Column(String(128), nullable=True)
     decided_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=utcnow)

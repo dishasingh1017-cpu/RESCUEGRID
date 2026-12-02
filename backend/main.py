@@ -100,14 +100,37 @@ _settings.media_dir.mkdir(parents=True, exist_ok=True)
 app.mount("/media", StaticFiles(directory=str(_settings.media_dir)), name="media")
 
 
+_ALLOWED_MEDIA_EXTENSIONS = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".wav",
+    ".mp3",
+    ".ogg",
+    ".m4a",
+    ".webm",
+}
+_MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20 MB per media file
+_MAX_BULK_BYTES = 50 * 1024 * 1024  # 50 MB per bulk archive
+
+
 def _safe_save_upload(filename: str, content: bytes) -> str:
-    """Save uploaded media safely inside RESCUEGRID_MEDIA_DIR (prevents path traversal)."""
+    """Save uploaded media safely inside RESCUEGRID_MEDIA_DIR (prevents path traversal & unsafe types)."""
+    if len(content) > _MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Uploaded file exceeds 20 MB limit")
     media_dir = get_settings().media_dir.resolve()
     media_dir.mkdir(parents=True, exist_ok=True)
-    ext = Path(filename or "upload.bin").suffix[:12] or ".bin"
+    ext = Path(filename or "upload.bin").suffix.lower()[:12]
+    if ext not in _ALLOWED_MEDIA_EXTENSIONS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported media file type '{ext or 'none'}'. Allowed: {', '.join(sorted(_ALLOWED_MEDIA_EXTENSIONS))}",
+        )
     safe_name = f"upload_{uuid.uuid4().hex[:12]}{ext}"
     target = (media_dir / safe_name).resolve()
-    if not str(target).startswith(str(media_dir) + "/") and target.parent != media_dir:
+    if not target.is_relative_to(media_dir):
         raise HTTPException(status_code=400, detail="Invalid file path")
     target.write_bytes(content)
     return f"data/media/{safe_name}"
@@ -166,52 +189,82 @@ def _serialize_assignment(a: Assignment, res: Optional[Resource] = None, inc: Op
     }
 
 
-def _serialize_incident(db: Session, inc: Incident) -> Dict[str, Any]:
-    reports = []
-    if inc.report_ids:
-        rep_rows = db.query(Report).filter(Report.id.in_(inc.report_ids)).all()
-        by_id = {r.id: r for r in rep_rows}
-        reports = [_serialize_report(by_id[rid]) for rid in inc.report_ids if rid in by_id]
+def _serialize_incidents_batch(db: Session, incidents: List[Incident]) -> List[Dict[str, Any]]:
+    """Batch-load reports and assignments for a list of incidents to avoid N+1 queries."""
+    if not incidents:
+        return []
 
+    all_report_ids: List[str] = []
+    inc_ids: List[str] = []
+    for inc in incidents:
+        inc_ids.append(inc.id)
+        if inc.report_ids:
+            all_report_ids.extend(inc.report_ids)
+
+    reports_by_id: Dict[str, Report] = {}
+    if all_report_ids:
+        for r in db.query(Report).filter(Report.id.in_(set(all_report_ids))).all():
+            reports_by_id[r.id] = r
+
+    assignments_by_inc: Dict[str, List[tuple[Assignment, Resource]]] = {iid: [] for iid in inc_ids}
     asg_rows = (
         db.query(Assignment, Resource)
         .join(Resource, Assignment.resource_id == Resource.id)
-        .filter(Assignment.incident_id == inc.id)
+        .filter(Assignment.incident_id.in_(inc_ids))
         .order_by(Assignment.created_at.desc())
         .all()
     )
-    assignments = [_serialize_assignment(a, r, inc) for a, r in asg_rows]
+    for a, r in asg_rows:
+        assignments_by_inc.setdefault(a.incident_id, []).append((a, r))
 
-    return {
-        "id": inc.id,
-        "report_ids": inc.report_ids or [],
-        "reports": reports,
-        "summary": inc.summary,
-        "location_text": inc.location_text,
-        "lat": inc.lat,
-        "lng": inc.lng,
-        "location_confidence": inc.location_confidence,
-        "ward": inc.ward,
-        "landmark": inc.landmark,
-        "affected_count": inc.affected_count,
-        "affected_count_known": inc.affected_count_known,
-        "vulnerable_groups": inc.vulnerable_groups or [],
-        "needs": inc.needs or [],
-        "life_threat": bool(inc.life_threat),
-        "hazard_indicators": inc.hazard_indicators or [],
-        "urgency_evidence": inc.urgency_evidence or [],
-        "no_water_hours": inc.no_water_hours,
-        "first_reported_at": inc.first_reported_at.isoformat() if inc.first_reported_at else None,
-        "last_updated_at": inc.last_updated_at.isoformat() if inc.last_updated_at else None,
-        "status": inc.status,
-        "priority_score": inc.priority_score,
-        "priority_tier": inc.priority_tier,
-        "priority_breakdown": inc.priority_breakdown or {},
-        "flags": inc.flags or [],
-        "unfulfilled_reason": inc.unfulfilled_reason,
-        "merge_history": inc.merge_history or [],
-        "assignments": assignments,
-    }
+    out: List[Dict[str, Any]] = []
+    for inc in incidents:
+        reports = [
+            _serialize_report(reports_by_id[rid])
+            for rid in (inc.report_ids or [])
+            if rid in reports_by_id
+        ]
+        assignments = [
+            _serialize_assignment(a, r, inc)
+            for a, r in assignments_by_inc.get(inc.id, [])
+        ]
+        out.append(
+            {
+                "id": inc.id,
+                "report_ids": inc.report_ids or [],
+                "reports": reports,
+                "summary": inc.summary,
+                "location_text": inc.location_text,
+                "lat": inc.lat,
+                "lng": inc.lng,
+                "location_confidence": inc.location_confidence,
+                "ward": inc.ward,
+                "landmark": inc.landmark,
+                "affected_count": inc.affected_count,
+                "affected_count_known": inc.affected_count_known,
+                "vulnerable_groups": inc.vulnerable_groups or [],
+                "needs": inc.needs or [],
+                "life_threat": bool(inc.life_threat),
+                "hazard_indicators": inc.hazard_indicators or [],
+                "urgency_evidence": inc.urgency_evidence or [],
+                "no_water_hours": inc.no_water_hours,
+                "first_reported_at": inc.first_reported_at.isoformat() if inc.first_reported_at else None,
+                "last_updated_at": inc.last_updated_at.isoformat() if inc.last_updated_at else None,
+                "status": inc.status,
+                "priority_score": inc.priority_score,
+                "priority_tier": inc.priority_tier,
+                "priority_breakdown": inc.priority_breakdown or {},
+                "flags": inc.flags or [],
+                "unfulfilled_reason": inc.unfulfilled_reason,
+                "merge_history": inc.merge_history or [],
+                "assignments": assignments,
+            }
+        )
+    return out
+
+
+def _serialize_incident(db: Session, inc: Incident) -> Dict[str, Any]:
+    return _serialize_incidents_batch(db, [inc])[0]
 
 
 @app.get("/api/health")
@@ -343,36 +396,49 @@ async def intake_bulk_reports(
     content = await file.read()
     if not content:
         raise HTTPException(status_code=400, detail="Empty bulk upload")
+    if len(content) > _MAX_BULK_BYTES:
+        raise HTTPException(status_code=413, detail="Bulk upload exceeds 50 MB limit")
 
     fname = (file.filename or "").lower()
     records: List[Dict[str, Any]] = []
     media_map: Dict[str, str] = {}
 
-    if fname.endswith(".zip") or zipfile.is_zipfile(io.BytesIO(content)):
-        with zipfile.ZipFile(io.BytesIO(content)) as zf:
-            for member in zf.infolist():
-                if member.is_dir():
-                    continue
-                base = Path(member.filename).name
-                if base.startswith(".") or ".." in Path(member.filename).parts:
-                    continue
-                data = zf.read(member.filename)
-                if base.lower() == "reports.json":
-                    records.extend(json.loads(data.decode("utf-8")))
-                elif base.lower().endswith(".csv"):
-                    reader = csv.DictReader(io.StringIO(data.decode("utf-8")))
-                    records.extend(list(reader))
-                else:
-                    saved = _safe_save_upload(base, data)
-                    media_map[base] = saved
-                    media_map[member.filename] = saved
-    elif fname.endswith(".csv"):
-        reader = csv.DictReader(io.StringIO(content.decode("utf-8")))
-        records.extend(list(reader))
-    elif fname.endswith(".json"):
-        records.extend(json.loads(content.decode("utf-8")))
-    else:
-        raise HTTPException(status_code=400, detail="Upload must be a .zip, .csv, or .json manifest")
+    try:
+        if fname.endswith(".zip") or zipfile.is_zipfile(io.BytesIO(content)):
+            with zipfile.ZipFile(io.BytesIO(content)) as zf:
+                for member in zf.infolist():
+                    if member.is_dir():
+                        continue
+                    base = Path(member.filename).name
+                    if base.startswith(".") or ".." in Path(member.filename).parts:
+                        continue
+                    data = zf.read(member.filename)
+                    if base.lower() == "reports.json":
+                        loaded = json.loads(data.decode("utf-8"))
+                        if not isinstance(loaded, list):
+                            raise ValueError("reports.json must contain a JSON array")
+                        records.extend(loaded)
+                    elif base.lower().endswith(".csv"):
+                        reader = csv.DictReader(io.StringIO(data.decode("utf-8")))
+                        records.extend(list(reader))
+                    else:
+                        saved = _safe_save_upload(base, data)
+                        media_map[base] = saved
+                        media_map[member.filename] = saved
+        elif fname.endswith(".csv"):
+            reader = csv.DictReader(io.StringIO(content.decode("utf-8")))
+            records.extend(list(reader))
+        elif fname.endswith(".json"):
+            loaded = json.loads(content.decode("utf-8"))
+            if not isinstance(loaded, list):
+                raise ValueError("JSON manifest must contain an array of reports")
+            records.extend(loaded)
+        else:
+            raise HTTPException(status_code=400, detail="Upload must be a .zip, .csv, or .json manifest")
+    except HTTPException:
+        raise
+    except (zipfile.BadZipFile, UnicodeDecodeError, json.JSONDecodeError, csv.Error, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=f"Malformed bulk manifest: {exc}")
 
     created_ids: List[str] = []
     for row in records:
@@ -382,7 +448,10 @@ async def intake_bulk_reports(
         raw_media = row.get("media_path") or row.get("media_file")
         resolved_media = media_map.get(str(raw_media), raw_media) if raw_media else None
         rec_raw = row.get("received_at")
-        rec_dt = datetime.fromisoformat(rec_raw.replace("Z", "+00:00")) if rec_raw else utcnow()
+        try:
+            rec_dt = datetime.fromisoformat(rec_raw.replace("Z", "+00:00")) if rec_raw else utcnow()
+        except ValueError:
+            raise HTTPException(status_code=400, detail=f"Invalid received_at timestamp: {rec_raw}")
 
         rep = Report(
             id=rep_id,
@@ -526,7 +595,7 @@ def demo_reset(db: Session = Depends(get_db)) -> Dict[str, Any]:
 def list_incidents(db: Session = Depends(get_db)) -> List[Dict[str, Any]]:
     rows = db.query(Incident).filter(Incident.status != "MERGED").all()
     rows.sort(key=stable_incident_sort_key)
-    return [_serialize_incident(db, inc) for inc in rows]
+    return _serialize_incidents_batch(db, rows)
 
 
 @app.get("/api/incidents/{incident_id}")
@@ -602,6 +671,34 @@ def resolve_incident(
             res.status = "AVAILABLE"
             res.current_assignment_id = None
 
+    # Dismiss pending preemption suggestions & duplicate candidates involving this resolved incident
+    closed_asg_ids = [a.id for a in open_asgs]
+    pending_sugs = (
+        db.query(ReassignmentSuggestion)
+        .filter(ReassignmentSuggestion.status == "PENDING")
+        .all()
+    )
+    for sug in pending_sugs:
+        if sug.target_incident_id == inc.id or sug.release_assignment_id in closed_asg_ids:
+            sug.status = "REJECTED"
+            sug.decided_by = payload.coordinator_name
+            sug.decided_at = utcnow()
+
+    pending_dups = (
+        db.query(DuplicateCandidate)
+        .filter(
+            DuplicateCandidate.status == "PENDING",
+            (DuplicateCandidate.incident_a == inc.id) | (DuplicateCandidate.incident_b == inc.id),
+        )
+        .all()
+    )
+    for cand in pending_dups:
+        cand.status = "REJECTED"
+        cand.decided_by = payload.coordinator_name
+        cand.decided_at = utcnow()
+    if pending_dups:
+        inc.flags = [f for f in (inc.flags or []) if f != "DUPLICATE_PENDING"]
+
     record_audit(
         db,
         actor=payload.coordinator_name,
@@ -619,10 +716,15 @@ def resolve_incident(
 @app.get("/api/duplicates")
 def list_duplicates(db: Session = Depends(get_db)) -> List[Dict[str, Any]]:
     cands = db.query(DuplicateCandidate).order_by(DuplicateCandidate.rule_score.desc()).all()
+    inc_ids = {c.incident_a for c in cands} | {c.incident_b for c in cands}
+    inc_map: Dict[str, Dict[str, Any]] = {}
+    if inc_ids:
+        inc_rows = db.query(Incident).filter(Incident.id.in_(inc_ids)).all()
+        for item in _serialize_incidents_batch(db, inc_rows):
+            inc_map[item["id"]] = item
+
     out = []
     for c in cands:
-        inc_a = db.query(Incident).filter(Incident.id == c.incident_a).first()
-        inc_b = db.query(Incident).filter(Incident.id == c.incident_b).first()
         out.append(
             {
                 "id": c.id,
@@ -635,8 +737,8 @@ def list_duplicates(db: Session = Depends(get_db)) -> List[Dict[str, Any]]:
                 "status": c.status,
                 "decided_by": c.decided_by,
                 "decided_at": c.decided_at.isoformat() if c.decided_at else None,
-                "incident_a_detail": _serialize_incident(db, inc_a) if inc_a else None,
-                "incident_b_detail": _serialize_incident(db, inc_b) if inc_b else None,
+                "incident_a_detail": inc_map.get(c.incident_a),
+                "incident_b_detail": inc_map.get(c.incident_b),
             }
         )
     return out

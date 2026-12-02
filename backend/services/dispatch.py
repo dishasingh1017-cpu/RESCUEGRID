@@ -99,6 +99,14 @@ def approve_assignment(
     if not inc or not res:
         raise HTTPException(status_code=404, detail="Associated incident or resource not found")
 
+    if asg.status == "APPROVED":
+        if auto_dispatch and not asg.dispatched_at:
+            asg.dispatched_at = utcnow()
+            res.status = "DISPATCHED"
+            inc.status = "DISPATCHED"
+            db.flush()
+        return asg
+
     now = utcnow()
     asg.status = "APPROVED"
     asg.approved_by = coordinator_name
@@ -280,6 +288,17 @@ def approve_reassignment_suggestion(
         raise HTTPException(status_code=404, detail="Reassignment suggestion not found")
     if sug.status != "PENDING":
         raise HTTPException(status_code=409, detail=f"Suggestion already {sug.status}")
+
+    rel_asg = db.query(Assignment).filter(Assignment.id == sug.release_assignment_id).first()
+    if not rel_asg or rel_asg.status not in ("RECOMMENDED", "APPROVED"):
+        sug.status = "REJECTED"
+        sug.decided_by = coordinator_name
+        sug.decided_at = utcnow()
+        db.flush()
+        raise HTTPException(
+            status_code=409,
+            detail="Preemption suggestion is no longer valid because the target assignment is already closed.",
+        )
 
     # Release the lower-priority assignment explicitly approved by coordinator
     reject_assignment(db, sug.release_assignment_id, coordinator_name)
