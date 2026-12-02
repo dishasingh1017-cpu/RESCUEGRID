@@ -1,4 +1,0 @@
-# file: /app/applet/backend/services/priority.py
-# hypothesis_version: 6.170.26
-
-[12.0, 60.0, '+00:00', 'P1-CRITICAL', 'P2-HIGH', 'P3-MEDIUM', 'P4-LOW', 'UNCLEAR', 'Z', 'affected_count', 'affected_count_bands', 'affected_count_known', 'components', 'corroboration', 'corroboration_cap', 'drinking_water', 'first_reported_at', 'hazard_indicators', 'id', 'label', 'life_threat', 'life_threat_hazards', 'life_threat_locked', 'location_confidence', 'max', 'medical', 'medical_need', 'min', 'needs', 'no_water_hours', 'p1_threshold', 'p2_threshold', 'p3_threshold', 'points', 'priority_score', 'report_ids', 'rising_water', 'rooftop', 'rooftop_or_trapped', 'rule', 'tier', 'tiers', 'total_score', 'trapped', 'vulnerable_group_cap', 'vulnerable_groups', 'waiting_time', 'waiting_time_cap', 'weights']

@@ -1,4 +1,0 @@
-# file: /app/applet/backend/database.py
-# hypothesis_version: 6.170.26
-
-['check_same_thread', 'connect', 'timeout']

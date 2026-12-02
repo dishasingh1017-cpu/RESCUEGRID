@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FileAudio, Image as ImageIcon, MessageSquareText, Sparkles, X } from 'lucide-react';
+import { FileAudio, FileSpreadsheet, Image as ImageIcon, MessageSquareText, Sparkles, X } from 'lucide-react';
 import { api } from '../api';
 
 interface InjectReportModalProps {
@@ -50,20 +50,14 @@ export function InjectReportModal({ open, onClose, onCreated, onError }: InjectR
     setSourceName('Ravi (Ward 14 Volunteer)');
   };
 
-  const loadSampleImage = async (
-    filename: string,
-    caption: string,
-    reporter: string,
-    key: string,
-  ) => {
+  const loadSampleImage = async (filename: string, caption: string, reporter: string, key: string) => {
     setLoadingSample(key);
     try {
       const resp = await fetch(`/media/${filename}`);
       if (!resp.ok) throw new Error(`Could not load sample image ${filename}`);
       const blob = await resp.blob();
-      const sampleFile = new File([blob], filename, { type: blob.type || 'image/png' });
       setChannel('image');
-      setFile(sampleFile);
+      setFile(new File([blob], filename, { type: blob.type || 'image/png' }));
       setRawText(caption);
       setSourceName(reporter);
     } catch (err) {
@@ -73,24 +67,18 @@ export function InjectReportModal({ open, onClose, onCreated, onError }: InjectR
     }
   };
 
-  const loadSampleVoice = async (
-    filename: string,
-    preTranscript: string,
-    reporter: string,
-    key: string,
-  ) => {
+  const loadSampleVoice = async (filename: string, preTranscript: string, reporter: string, key: string) => {
     setLoadingSample(key);
     try {
       const resp = await fetch(`/media/${filename}`);
       if (!resp.ok) throw new Error(`Could not load sample audio ${filename}`);
       const blob = await resp.blob();
-      const sampleFile = new File([blob], filename, { type: blob.type || 'audio/wav' });
       setChannel('voice');
-      setFile(sampleFile);
+      setFile(new File([blob], filename, { type: blob.type || 'audio/wav' }));
       setTranscript(preTranscript);
       setSourceName(reporter);
     } catch (err) {
-      onError(err instanceof Error ? err.message : 'Failed to load sample voice recording');
+      onError(err instanceof Error ? err.message : 'Failed to load sample voice clip');
     } finally {
       setLoadingSample(null);
     }
@@ -101,35 +89,37 @@ export function InjectReportModal({ open, onClose, onCreated, onError }: InjectR
     setBusy(true);
     try {
       if (channel === 'text') {
+        if (!rawText.trim()) throw new Error('Enter report text.');
         const res = await api.submitTextReport({
-          raw_text: rawText,
-          source_name: sourceName,
-          source_contact: sourceContact,
+          raw_text: rawText.trim(),
+          source_name: sourceName.trim() || undefined,
+          source_contact: sourceContact.trim() || undefined,
         });
-        await onCreated(res.incident.id, `Text report normalized into ${res.incident.priority_tier}`);
-      } else if (channel === 'image' && file) {
+        await onCreated(res.incident.id, `Created incident ${res.incident.id}`);
+      } else if (channel === 'image') {
+        if (!file) throw new Error('Select a flood photo.');
         const fd = new FormData();
         fd.append('file', file);
-        fd.append('caption', rawText);
-        fd.append('source_name', sourceName);
-        fd.append('source_contact', sourceContact);
+        fd.append('caption', rawText.trim());
+        fd.append('source_name', sourceName.trim());
         const res = await api.submitImageReport(fd);
-        await onCreated(res.incident.id, `Flood photo analyzed into ${res.incident.priority_tier}`);
-      } else if (channel === 'voice' && file) {
+        await onCreated(res.incident.id, `Analyzed photo → ${res.incident.id}`);
+      } else if (channel === 'voice') {
+        if (!file) throw new Error('Select an audio file.');
         const fd = new FormData();
         fd.append('file', file);
-        fd.append('transcript', transcript);
-        fd.append('source_name', sourceName);
-        fd.append('source_contact', sourceContact);
+        if (transcript.trim()) fd.append('transcript', transcript.trim());
+        fd.append('source_name', sourceName.trim());
         const res = await api.submitVoiceReport(fd);
-        await onCreated(res.incident.id, `Voice report processed into ${res.incident.priority_tier}`);
-      } else if (channel === 'bulk' && file) {
+        await onCreated(res.incident.id, `Processed voice report → ${res.incident.id}`);
+      } else {
+        if (!file) throw new Error('Select a CSV or ZIP manifest.');
         const fd = new FormData();
         fd.append('file', file);
         const res = await api.submitBulkUpload(fd);
         await onCreated(
-          res.incidents_created?.[0],
-          `Bulk archive ingested ${res.reports_ingested} report(s)`,
+          res.incidents_created[0],
+          `Bulk imported ${res.reports_ingested} reports (${res.duplicate_candidates_found} duplicates flagged)`,
         );
       }
       setRawText('');
@@ -137,176 +127,162 @@ export function InjectReportModal({ open, onClose, onCreated, onError }: InjectR
       setFile(null);
       onClose();
     } catch (err) {
-      onError(err instanceof Error ? err.message : 'Failed to ingest report');
+      onError(err instanceof Error ? err.message : 'Failed to submit report');
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-lg w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-lg">
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200">
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">Inject Incoming Report</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">
-              Submit your own report or click a built-in sample below to watch RescueGrid extract needs, location, and priority.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 text-slate-500 hover:text-slate-900 rounded"
-            aria-label="Close modal"
-          >
+    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white border border-slate-200 rounded-xl shadow-2xl max-w-lg w-full overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-slate-900">New Field Report</h2>
+          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-700">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 space-y-4 text-xs">
-          {/* Interactive One-Click Sample Tryouts */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-md space-y-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-800">
-              <Sparkles className="w-3.5 h-3.5 text-blue-700" />
-              <span>One-Click Interactive Scenarios (no local files needed)</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
+          {/* Channel Tabs */}
+          <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100 rounded-lg">
+            {(
+              [
+                ['text', 'Text', MessageSquareText],
+                ['image', 'Photo', ImageIcon],
+                ['voice', 'Voice', FileAudio],
+                ['bulk', 'CSV / ZIP', FileSpreadsheet],
+              ] as const
+            ).map(([key, label, Icon]) => (
               <button
+                key={key}
                 type="button"
-                onClick={fillRooftopPreset}
-                className="px-2.5 py-2 text-left border border-red-200 bg-red-50/70 text-red-900 rounded hover:bg-red-100/70 flex items-center gap-2"
+                onClick={() => {
+                  setChannel(key);
+                  setFile(null);
+                }}
+                className={`py-1.5 rounded-md font-medium inline-flex items-center justify-center gap-1.5 transition-all ${
+                  channel === key ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                }`}
               >
-                <MessageSquareText className="w-3.5 h-3.5 text-red-700 shrink-0" />
-                <div>
-                  <div className="font-semibold">Rooftop P1 Text</div>
-                  <div className="text-[10px] text-red-700">4 stranded · Ward 16</div>
-                </div>
+                <Icon className="w-3.5 h-3.5" />
+                {label}
               </button>
-              <button
-                type="button"
-                onClick={fillHinglishPreset}
-                className="px-2.5 py-2 text-left border border-slate-200 bg-white text-slate-800 rounded hover:bg-slate-100 flex items-center gap-2"
-              >
-                <MessageSquareText className="w-3.5 h-3.5 text-blue-700 shrink-0" />
-                <div>
-                  <div className="font-semibold">Hinglish Water Call</div>
-                  <div className="text-[10px] text-slate-500">18 ppl · Ward 14</div>
-                </div>
-              </button>
-              <button
-                type="button"
-                disabled={loadingSample !== null}
-                onClick={() =>
-                  void loadSampleImage(
-                    'rooftop_wave_unlocated.png',
-                    '',
-                    'Citizen Photo Upload',
-                    'img-unlocated',
-                  )
-                }
-                className="px-2.5 py-2 text-left border border-amber-200 bg-amber-50/70 text-amber-950 rounded hover:bg-amber-100/70 flex items-center gap-2"
-              >
-                <ImageIcon className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                <div>
-                  <div className="font-semibold">
-                    {loadingSample === 'img-unlocated' ? 'Loading Photo...' : 'Sample Flood Photo'}
-                  </div>
-                  <div className="text-[10px] text-amber-800">Tests vision &amp; unlocated tray</div>
-                </div>
-              </button>
-              <button
-                type="button"
-                disabled={loadingSample !== null}
-                onClick={() =>
-                  void loadSampleVoice(
-                    'voice_ward5_school.wav',
-                    '',
-                    'Ward 5 Teacher',
-                    'voice-ward5',
-                  )
-                }
-                className="px-2.5 py-2 text-left border border-blue-200 bg-blue-50/70 text-blue-950 rounded hover:bg-blue-100/70 flex items-center gap-2"
-              >
-                <FileAudio className="w-3.5 h-3.5 text-blue-700 shrink-0" />
-                <div>
-                  <div className="font-semibold">
-                    {loadingSample === 'voice-ward5' ? 'Loading Audio...' : 'Sample Voice Call'}
-                  </div>
-                  <div className="text-[10px] text-blue-800">Spoken emergency call (WAV)</div>
-                </div>
-              </button>
-            </div>
+            ))}
           </div>
 
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md">
-              {(['text', 'image', 'voice', 'bulk'] as const).map((ch) => (
-                <button
-                  key={ch}
-                  type="button"
-                  onClick={() => {
-                    setChannel(ch);
-                    setFile(null);
-                  }}
-                  className={`px-3 py-1.5 rounded font-medium capitalize whitespace-nowrap ${
-                    channel === ch ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
-                  }`}
-                >
-                  {ch}
-                </button>
-              ))}
-            </div>
-            <span className="text-[11px] text-slate-500">
-              Channel: <strong className="uppercase text-slate-800">{channel}</strong>
+          {/* Sample Presets */}
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="text-slate-500 inline-flex items-center gap-1 mr-1">
+              <Sparkles className="w-3 h-3" /> Samples:
             </span>
+            <button
+              type="button"
+              onClick={fillRooftopPreset}
+              className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium"
+            >
+              P1 Rooftop
+            </button>
+            <button
+              type="button"
+              onClick={fillHinglishPreset}
+              className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium"
+            >
+              Hinglish SMS
+            </button>
+            <button
+              type="button"
+              disabled={loadingSample === 'img'}
+              onClick={() =>
+                void loadSampleImage(
+                  'flooded_road_ward8.png',
+                  'Ward 8 Market Road flooded waist deep, families stranded.',
+                  'Ward 8 Photo Desk',
+                  'img',
+                )
+              }
+              className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium"
+            >
+              Flood Photo
+            </button>
+            <button
+              type="button"
+              disabled={loadingSample === 'voice'}
+              onClick={() =>
+                void loadSampleVoice(
+                  'voice_ward5_school.wav',
+                  '',
+                  'Ward 5 School Caller',
+                  'voice',
+                )
+              }
+              className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium"
+            >
+              Voice Clip
+            </button>
           </div>
 
           {channel === 'text' && (
-            <div>
-              <label className="block font-medium text-slate-700 mb-1">Report Message</label>
-              <textarea
-                required
-                rows={4}
-                value={rawText}
-                onChange={(e) => setRawText(e.target.value)}
-                placeholder="Describe location/ward, people affected, hazards, and needs..."
-                className="w-full px-3 py-2 border border-slate-300 rounded text-xs"
-              />
+            <div className="space-y-3">
+              <div>
+                <label className="block font-medium text-slate-700 mb-1">Report Message</label>
+                <textarea
+                  value={rawText}
+                  onChange={(e) => setRawText(e.target.value)}
+                  rows={4}
+                  placeholder="Enter SMS, WhatsApp, or hotline message..."
+                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:border-blue-500"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-medium text-slate-700 mb-1">Source Name</label>
+                  <input
+                    type="text"
+                    value={sourceName}
+                    onChange={(e) => setSourceName(e.target.value)}
+                    className="w-full px-3 py-1.5 border border-slate-300 rounded-md"
+                  />
+                </div>
+                <div>
+                  <label className="block font-medium text-slate-700 mb-1">Contact</label>
+                  <input
+                    type="text"
+                    value={sourceContact}
+                    onChange={(e) => setSourceContact(e.target.value)}
+                    className="w-full px-3 py-1.5 border border-slate-300 rounded-md"
+                  />
+                </div>
+              </div>
             </div>
           )}
 
           {channel === 'image' && (
             <div className="space-y-3">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Flood Photo (PNG/JPG)</label>
+                <label className="block font-medium text-slate-700 mb-1">Flood Photo</label>
                 <input
-                  required={!file}
                   type="file"
                   accept="image/*"
                   onChange={(e) => setFile(e.target.files?.[0] || null)}
-                  className="w-full text-xs"
+                  className="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-slate-900 file:text-white file:text-xs"
                 />
-                {file && previewUrl && (
-                  <div className="mt-2 p-2 bg-slate-50 border border-slate-200 rounded space-y-1.5">
-                    <div className="text-[11px] font-mono text-slate-600">
-                      Ready to upload: {file.name} ({Math.round(file.size / 1024)} KB)
-                    </div>
-                    <img
-                      src={previewUrl}
-                      alt="Selected flood sample"
-                      className="w-full max-h-40 object-cover rounded border border-slate-200"
-                    />
-                  </div>
+                {previewUrl && (
+                  <img
+                    src={previewUrl}
+                    alt="Preview"
+                    className="mt-2 max-h-40 rounded-md border border-slate-200 object-cover"
+                  />
                 )}
               </div>
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Optional Caption / Location</label>
+                <label className="block font-medium text-slate-700 mb-1">Caption / Location Note</label>
                 <input
                   type="text"
                   value={rawText}
                   onChange={(e) => setRawText(e.target.value)}
-                  placeholder="Leave blank to test UNCLEAR photo handling..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded text-xs"
+                  placeholder="Optional caption or ward..."
+                  className="w-full px-3 py-1.5 border border-slate-300 rounded-md"
                 />
               </div>
             </div>
@@ -315,33 +291,25 @@ export function InjectReportModal({ open, onClose, onCreated, onError }: InjectR
           {channel === 'voice' && (
             <div className="space-y-3">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Voice Audio File (WAV/MP3)</label>
+                <label className="block font-medium text-slate-700 mb-1">Audio Recording</label>
                 <input
-                  required={!file}
                   type="file"
                   accept="audio/*"
                   onChange={(e) => setFile(e.target.files?.[0] || null)}
-                  className="w-full text-xs"
+                  className="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-slate-900 file:text-white file:text-xs"
                 />
-                {file && previewUrl && (
-                  <div className="mt-2 p-2 bg-slate-50 border border-slate-200 rounded space-y-1.5">
-                    <div className="text-[11px] font-mono text-slate-600">
-                      Ready to upload: {file.name} ({Math.round(file.size / 1024)} KB)
-                    </div>
-                    <audio controls preload="metadata" className="w-full h-9" src={previewUrl} />
-                  </div>
-                )}
+                {previewUrl && <audio controls src={previewUrl} className="mt-2 w-full h-9" />}
               </div>
               <div>
                 <label className="block font-medium text-slate-700 mb-1">
-                  Optional Pre-Transcript (leave blank to run AI speech-to-text / manual fallback)
+                  Optional Transcript Override
                 </label>
                 <textarea
-                  rows={2}
                   value={transcript}
                   onChange={(e) => setTranscript(e.target.value)}
-                  placeholder="Leave blank so RescueGrid transcribes the spoken recording automatically..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded text-xs"
+                  rows={2}
+                  placeholder="Leave blank to transcribe via STT..."
+                  className="w-full px-3 py-1.5 border border-slate-300 rounded-md"
                 />
               </div>
             </div>
@@ -349,54 +317,30 @@ export function InjectReportModal({ open, onClose, onCreated, onError }: InjectR
 
           {channel === 'bulk' && (
             <div>
-              <label className="block font-medium text-slate-700 mb-1">Bulk Archive (.zip, .csv, or .json)</label>
+              <label className="block font-medium text-slate-700 mb-1">CSV or ZIP Manifest</label>
               <input
-                required
                 type="file"
-                accept=".zip,.csv,.json"
+                accept=".csv,.zip"
                 onChange={(e) => setFile(e.target.files?.[0] || null)}
-                className="w-full text-xs"
+                className="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-slate-900 file:text-white file:text-xs"
               />
             </div>
           )}
 
-          {channel !== 'bulk' && (
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block font-medium text-slate-700 mb-1">Reporter Name</label>
-                <input
-                  type="text"
-                  value={sourceName}
-                  onChange={(e) => setSourceName(e.target.value)}
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs"
-                />
-              </div>
-              <div>
-                <label className="block font-medium text-slate-700 mb-1">Contact</label>
-                <input
-                  type="text"
-                  value={sourceContact}
-                  onChange={(e) => setSourceContact(e.target.value)}
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs"
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
+          <div className="pt-2 border-t border-slate-100 flex justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded hover:bg-slate-50"
+              className="px-3.5 py-2 rounded-md border border-slate-300 text-slate-700 font-medium hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              disabled={busy || ((channel === 'image' || channel === 'voice' || channel === 'bulk') && !file)}
-              className="px-4 py-2 bg-slate-900 text-white font-medium rounded hover:bg-slate-800 disabled:opacity-50"
+              disabled={busy}
+              className="px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-semibold disabled:opacity-50"
             >
-              {busy ? 'Processing...' : 'Ingest Report'}
+              {busy ? 'Submitting...' : 'Submit Report'}
             </button>
           </div>
         </form>

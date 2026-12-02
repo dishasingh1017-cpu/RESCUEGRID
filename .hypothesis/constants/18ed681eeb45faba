@@ -1,4 +1,0 @@
-# file: /app/applet/backend/services/matcher.py
-# hypothesis_version: 6.170.26
-
-[6371.0, 240, '; ', 'AI_DISPATCH_EXPLAIN', 'APPROVED', 'APPROXIMATE', 'AVAILABLE', 'CONFIRMED', 'DISPATCH_RECOMMENDED', 'LOCATION_UNCLEAR', 'MERGED', 'NEW', 'P1-CRITICAL', 'PENDING', 'RECOMMENDED', 'RESERVED', 'RESOLVED', 'UNCLEAR', 'UNFULFILLED_NEED', '_', 'assignment', 'assumptions', 'boat', 'created_assignments', 'dispatch_explanation', 'drinking_water', 'evacuation', 'incident_id', 'matcher', 'medical', 'medical_team', 'priority_tier', 'quote', 'reason', 'rescue', 'resource_id', 'resource_type', 's', 'unlocated_skipped', 'water_tanker']

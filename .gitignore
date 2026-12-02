@@ -1,8 +1,31 @@
+# Node / Frontend
 node_modules/
 build/
 dist/
 coverage/
+
+# Python / Testing
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+
+# SQLite runtime databases
+*.db
+*.db-shm
+*.db-wal
+
+# Runtime uploaded & generated media
+data/media/upload_*
+data/media/summary_latest.*
+data/media/handover_latest.*
+
+# Environment & OS
 .DS_Store
+Thumbs.db
 *.log
 .env*
 !.env.example

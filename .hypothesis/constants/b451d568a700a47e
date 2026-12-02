@@ -1,4 +1,0 @@
-# file: /app/applet/backend/schemas.py
-# hypothesis_version: 6.170.26
-
-[-180.0, -90.0, 1.0, 90.0, 180.0, 128, 256, 1000, 4000, 100000, 'APPROXIMATE', 'AVAILABLE', 'CONFIRMED', 'Coordinator', 'DISPATCHED', 'DISPATCH_RECOMMENDED', 'EXACT', 'MAINTENANCE', 'NEW', 'P1-CRITICAL', 'P2-HIGH', 'P3-MEDIUM', 'P4-LOW', 'RESERVED', 'RESOLVED', 'UNAVAILABLE', 'UNCLEAR', 'above_head', 'ankle', 'blocked_road', 'children', 'disabled', 'drinking_water', 'drowning', 'elderly', 'electrocution_risk', 'evacuation', 'food', 'forbid', 'image', 'injured', 'knee', 'medical', 'medical_emergency', 'needs', 'no', 'no_power', 'none', 'pregnant', 'rescue', 'rising_water', 'rooftop', 'shelter', 'structural_collapse', 'swept_away', 'text', 'trapped', 'unknown', 'voice', 'vulnerable_groups', 'waist', 'yes']

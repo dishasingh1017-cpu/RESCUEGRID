@@ -1,4 +1,0 @@
-# file: /app/applet/backend/services/duplicates.py
-# hypothesis_version: 6.170.26
-
-[0.1, 0.15, 0.2, 0.25, 0.35, 0.4, 0.55, 0.62, 0.65, 1.0, 60.0, 90.0, 300.0, 6371000.0, 'AI_DUPLICATE_JUDGE', 'AI_EMBEDDINGS_CALL', 'CONFIRMED_DUPLICATE', 'COUNT_UNKNOWN', 'DUPLICATE_PENDING', 'DUPLICATE_REJECTED', 'DUPLICATE_UNMERGED', 'LOCATION_UNCLEAR', 'MERGED', 'NEW', 'PENDING', 'REJECTED', 'RESOLVED', 'UNCLEAR', '[a-z0-9]+', 'affected_count', 'affected_count_known', 'candidate_id', 'duplicate_candidate', 'duplicate_judgement', 'duplicate_scan', 'duplicate_similarity', 'first_reported_at', 'flags', 'hazard_indicators', 'inc_seed_', 'incident', 'last_updated_at', 'life_threat', 'location unverified', 'merged_at', 'merged_by', 'needs', 'no_water_hours', 'pipeline', 'primary_before', 'primary_id', 'report_ids', 'restored_id', 'secondary_id', 'summary', 'urgency_evidence', 'vulnerable_groups']

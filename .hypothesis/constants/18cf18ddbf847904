@@ -1,4 +1,0 @@
-# file: /app/applet/backend/services/summaries.py
-# hypothesis_version: 6.170.26
-
-[100, 240, 450, '; ', 'AI_SITUATION_SUMMARY', 'AI_TTS_CALL', 'APPROVED', 'AVAILABLE', 'DISPATCHED', 'MERGED', 'P1-CRITICAL', 'P2-HIGH', 'P3-MEDIUM', 'P4-LOW', 'PENDING', 'RECOMMENDED', 'RESERVED', 'RESOLVED', 'UNCLEAR', 'UNFULFILLED_NEED', 'active_incidents', 'ai_generated', 'approved_dispatched', 'audio_available', 'audio_url', 'available', 'coordinator', 'dispatched', 'handover', 'handover_latest.mp3', 'id', 'location', 'location_text', 'metrics', 'mode', 'narrative', 'pending_duplicates', 'reason', 'reserved', 'resolved_incidents', 'resources', 'shift_handover', 'situation', 'situation_summary', 'summary', 'summary_audio', 'summary_latest.mp3', 'tier', 'tiers', 'total', 'unavailable', 'unfulfilled_count', 'unlocated_count', 'unlocated_incidents']
