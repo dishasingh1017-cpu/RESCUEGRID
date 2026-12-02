@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: rescuegrid
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXUS_BASE_URL
+        value: https://nexusapi.navigatelabs.ai
+      - key: NEXUS_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

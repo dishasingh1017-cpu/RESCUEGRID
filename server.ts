@@ -12,7 +12,9 @@ function getListenPort(): number {
     const parsed = Number(process.argv[idx + 1]);
     if (!Number.isNaN(parsed) && parsed > 0) return parsed;
   }
-  return Number(process.env.RESCUEGRID_FRONTEND_PORT || process.env.DEFAULT_APP_PORT || 3000);
+  return Number(
+    process.env.PORT || process.env.RESCUEGRID_FRONTEND_PORT || process.env.DEFAULT_APP_PORT || 3000,
+  );
 }
 
 const PORT = getListenPort();
